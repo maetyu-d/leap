@@ -257,7 +257,7 @@ void LeapPadSoundFontInstrumentAudioProcessor::processBlock(juce::AudioBuffer<fl
 
         const auto originalMessage = metadata.getMessage();
         const auto message = applyMinimumVelocityClamp(originalMessage, minimumIncomingVelocity);
-        hostEventsThisBlock.add(describeMidiMessageForUi(message, message.getRawData(), message.getRawDataSize()));
+        hostEventsThisBlock.add(describeMidiMessageForUi(message));
         sendMidiMessage(message);
 
         if (message.isNoteOn())

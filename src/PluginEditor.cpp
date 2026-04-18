@@ -10,10 +10,16 @@ LeapPadSoundFontInstrumentAudioProcessorEditor::LeapPadSoundFontInstrumentAudioP
     titleLabel.setFont(juce::FontOptions(30.0f, juce::Font::bold));
     addAndMakeVisible(titleLabel);
 
+    subtitleLabel.setText("Embedded LeapPad libraries through Apple AUSampler", juce::dontSendNotification);
+    subtitleLabel.setJustificationType(juce::Justification::centredLeft);
+    subtitleLabel.setFont(juce::FontOptions(14.0f));
+    subtitleLabel.setColour(juce::Label::textColourId, juce::Colours::white.withAlpha(0.7f));
+    addAndMakeVisible(subtitleLabel);
+
     bodyLabel.setText(processorRef.getStatusText(), juce::dontSendNotification);
     bodyLabel.setJustificationType(juce::Justification::topLeft);
-    bodyLabel.setFont(juce::FontOptions(14.5f));
-    bodyLabel.setColour(juce::Label::textColourId, juce::Colours::white.withAlpha(0.92f));
+    bodyLabel.setFont(juce::FontOptions(13.5f));
+    bodyLabel.setColour(juce::Label::textColourId, juce::Colours::white.withAlpha(0.9f));
     addAndMakeVisible(bodyLabel);
 
     sourceLabel.setText(processorRef.getCurrentSoundFontLabel(), juce::dontSendNotification);
@@ -142,6 +148,12 @@ LeapPadSoundFontInstrumentAudioProcessorEditor::LeapPadSoundFontInstrumentAudioP
 
     keyboardComponent.setAvailableRange(24, 96);
     keyboardComponent.setKeyWidth(18.0f);
+    keyboardComponent.setColour(juce::MidiKeyboardComponent::whiteNoteColourId, juce::Colour::fromRGB(247, 243, 230));
+    keyboardComponent.setColour(juce::MidiKeyboardComponent::blackNoteColourId, juce::Colour::fromRGB(39, 46, 54));
+    keyboardComponent.setColour(juce::MidiKeyboardComponent::keySeparatorLineColourId, juce::Colours::black.withAlpha(0.25f));
+    keyboardComponent.setColour(juce::MidiKeyboardComponent::mouseOverKeyOverlayColourId, juce::Colour::fromRGBA(255, 210, 125, 120));
+    keyboardComponent.setColour(juce::MidiKeyboardComponent::keyDownOverlayColourId, juce::Colour::fromRGBA(255, 183, 76, 180));
+    keyboardComponent.setColour(juce::MidiKeyboardComponent::textLabelColourId, juce::Colour::fromRGB(73, 59, 46));
     keyboardState.addListener(this);
     addAndMakeVisible(keyboardComponent);
 
@@ -166,7 +178,7 @@ void LeapPadSoundFontInstrumentAudioProcessorEditor::paint(juce::Graphics& g)
     g.fillAll();
 
     auto bounds = getLocalBounds().toFloat().reduced(16.0f);
-    auto topPanel = bounds.removeFromTop(330.0f);
+    auto topPanel = bounds.removeFromTop(346.0f);
     auto keyboardPanel = bounds.reduced(0.0f, 4.0f);
 
     g.setColour(juce::Colours::white.withAlpha(0.09f));
@@ -179,24 +191,25 @@ void LeapPadSoundFontInstrumentAudioProcessorEditor::paint(juce::Graphics& g)
     g.setColour(juce::Colours::white.withAlpha(0.08f));
     g.drawRoundedRectangle(keyboardPanel, 22.0f, 1.0f);
 
-    g.setColour(juce::Colours::white.withAlpha(0.14f));
+    g.setColour(juce::Colours::white.withAlpha(0.16f));
     g.setFont(juce::FontOptions(12.5f, juce::Font::bold));
-    g.drawText("Library", 34, 116, 120, 18, juce::Justification::centredLeft, false);
-    g.drawText("Performance", 34, 204, 140, 18, juce::Justification::centredLeft, false);
-    g.drawText("Keyboard Preview", 34, 346, 160, 18, juce::Justification::centredLeft, false);
+    g.drawText("Library", 34, 142, 120, 18, juce::Justification::centredLeft, false);
+    g.drawText("Performance", 34, 230, 140, 18, juce::Justification::centredLeft, false);
+    g.drawText("Keyboard Preview", 34, 362, 160, 18, juce::Justification::centredLeft, false);
 }
 
 void LeapPadSoundFontInstrumentAudioProcessorEditor::resized()
 {
     auto area = getLocalBounds().reduced(26);
-    auto topPanel = area.removeFromTop(314);
+    auto topPanel = area.removeFromTop(330);
     auto keyboardPanel = area;
 
     titleLabel.setBounds(topPanel.removeFromTop(40));
-    topPanel.removeFromTop(6);
+    subtitleLabel.setBounds(topPanel.removeFromTop(22));
+    topPanel.removeFromTop(8);
     sourceLabel.setBounds(topPanel.removeFromTop(26));
     topPanel.removeFromTop(12);
-    bodyLabel.setBounds(topPanel.removeFromTop(72));
+    bodyLabel.setBounds(topPanel.removeFromTop(86));
     topPanel.removeFromTop(14);
 
     auto buttonRow = topPanel.removeFromTop(34);

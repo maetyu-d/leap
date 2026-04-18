@@ -24,6 +24,7 @@ private:
 
     LeapPadSoundFontInstrumentAudioProcessor& processorRef;
     juce::Label titleLabel;
+    juce::Label subtitleLabel;
     juce::Label bodyLabel;
     juce::Label sourceLabel;
     juce::Label soundFontLabel;
