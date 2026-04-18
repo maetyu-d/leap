@@ -3,7 +3,7 @@
 LeapPadSoundFontInstrumentAudioProcessorEditor::LeapPadSoundFontInstrumentAudioProcessorEditor(LeapPadSoundFontInstrumentAudioProcessor& p)
     : AudioProcessorEditor(&p), processorRef(p)
 {
-    setSize(920, 540);
+    setSize(960, 620);
 
     titleLabel.setText("LeapPad SoundFont Instrument", juce::dontSendNotification);
     titleLabel.setJustificationType(juce::Justification::centredLeft);
@@ -18,7 +18,7 @@ LeapPadSoundFontInstrumentAudioProcessorEditor::LeapPadSoundFontInstrumentAudioP
 
     bodyLabel.setText(processorRef.getStatusText(), juce::dontSendNotification);
     bodyLabel.setJustificationType(juce::Justification::topLeft);
-    bodyLabel.setFont(juce::FontOptions(13.5f));
+    bodyLabel.setFont(juce::FontOptions(13.0f));
     bodyLabel.setColour(juce::Label::textColourId, juce::Colours::white.withAlpha(0.9f));
     addAndMakeVisible(bodyLabel);
 
@@ -178,8 +178,17 @@ void LeapPadSoundFontInstrumentAudioProcessorEditor::paint(juce::Graphics& g)
     g.fillAll();
 
     auto bounds = getLocalBounds().toFloat().reduced(16.0f);
-    auto topPanel = bounds.removeFromTop(346.0f);
+    auto topPanel = bounds.removeFromTop(404.0f);
     auto keyboardPanel = bounds.reduced(0.0f, 4.0f);
+    auto contentArea = topPanel.reduced(16.0f);
+    auto headerArea = contentArea.removeFromTop(86.0f);
+    auto statusArea = contentArea.removeFromTop(64.0f);
+    contentArea.removeFromTop(12.0f);
+    auto buttonArea = contentArea.removeFromTop(34.0f);
+    contentArea.removeFromTop(14.0f);
+    auto libraryArea = contentArea.removeFromTop(76.0f);
+    contentArea.removeFromTop(14.0f);
+    auto filterArea = contentArea.removeFromTop(60.0f);
 
     g.setColour(juce::Colours::white.withAlpha(0.09f));
     g.fillRoundedRectangle(topPanel, 24.0f);
@@ -191,17 +200,39 @@ void LeapPadSoundFontInstrumentAudioProcessorEditor::paint(juce::Graphics& g)
     g.setColour(juce::Colours::white.withAlpha(0.08f));
     g.drawRoundedRectangle(keyboardPanel, 22.0f, 1.0f);
 
+    auto drawCard = [&g](juce::Rectangle<float> area, juce::Colour fill, juce::Colour outline)
+    {
+        g.setColour(fill);
+        g.fillRoundedRectangle(area, 16.0f);
+        g.setColour(outline);
+        g.drawRoundedRectangle(area, 16.0f, 1.0f);
+    };
+
+    drawCard(statusArea, juce::Colours::black.withAlpha(0.10f), juce::Colours::white.withAlpha(0.06f));
+    drawCard(buttonArea, juce::Colours::black.withAlpha(0.06f), juce::Colours::white.withAlpha(0.04f));
+    drawCard(libraryArea, juce::Colours::black.withAlpha(0.08f), juce::Colours::white.withAlpha(0.05f));
+
+    auto leftFilterCard = filterArea.removeFromLeft(filterArea.getWidth() * 0.5f - 10.0f);
+    filterArea.removeFromLeft(20.0f);
+    auto rightFilterCard = filterArea;
+    drawCard(leftFilterCard, juce::Colour::fromRGBA(222, 170, 74, 36), juce::Colour::fromRGBA(255, 222, 153, 70));
+    drawCard(rightFilterCard, juce::Colour::fromRGBA(88, 164, 149, 34), juce::Colour::fromRGBA(176, 229, 216, 62));
+
     g.setColour(juce::Colours::white.withAlpha(0.16f));
     g.setFont(juce::FontOptions(12.5f, juce::Font::bold));
-    g.drawText("Library", 34, 142, 120, 18, juce::Justification::centredLeft, false);
-    g.drawText("Performance", 34, 230, 140, 18, juce::Justification::centredLeft, false);
-    g.drawText("Keyboard Preview", 34, 362, 160, 18, juce::Justification::centredLeft, false);
+    g.drawText("Status", 34, 104, 120, 18, juce::Justification::centredLeft, false);
+    g.drawText("Library", 34, 166, 120, 18, juce::Justification::centredLeft, false);
+    g.drawText("Performance Filters", 34, 256, 160, 18, juce::Justification::centredLeft, false);
+    g.drawText("Keyboard Preview", 34, 420, 160, 18, juce::Justification::centredLeft, false);
+
+    g.setColour(juce::Colours::white.withAlpha(0.08f));
+    g.drawLine(34.0f, headerArea.getBottom() + 6.0f, static_cast<float>(getWidth() - 34), headerArea.getBottom() + 6.0f, 1.0f);
 }
 
 void LeapPadSoundFontInstrumentAudioProcessorEditor::resized()
 {
     auto area = getLocalBounds().reduced(26);
-    auto topPanel = area.removeFromTop(330);
+    auto topPanel = area.removeFromTop(390);
     auto keyboardPanel = area;
 
     titleLabel.setBounds(topPanel.removeFromTop(40));
@@ -209,39 +240,44 @@ void LeapPadSoundFontInstrumentAudioProcessorEditor::resized()
     topPanel.removeFromTop(8);
     sourceLabel.setBounds(topPanel.removeFromTop(26));
     topPanel.removeFromTop(12);
-    bodyLabel.setBounds(topPanel.removeFromTop(86));
+    bodyLabel.setBounds(topPanel.removeFromTop(54));
     topPanel.removeFromTop(14);
 
     auto buttonRow = topPanel.removeFromTop(34);
-    loadButton.setBounds(buttonRow.removeFromLeft(140));
     buttonRow.removeFromLeft(12);
-    embeddedButton.setBounds(buttonRow.removeFromLeft(176));
+    loadButton.setBounds(buttonRow.removeFromLeft(148));
+    buttonRow.removeFromLeft(14);
+    embeddedButton.setBounds(buttonRow.removeFromLeft(182));
     topPanel.removeFromTop(14);
 
     auto soundFontRow = topPanel.removeFromTop(32);
     soundFontLabel.setBounds(soundFontRow.removeFromLeft(110));
     soundFontRow.removeFromLeft(12);
-    soundFontBox.setBounds(soundFontRow.removeFromLeft(610));
+    soundFontBox.setBounds(soundFontRow.removeFromLeft(640));
     topPanel.removeFromTop(12);
 
     auto presetRow = topPanel.removeFromTop(32);
     presetLabel.setBounds(presetRow.removeFromLeft(110));
     presetRow.removeFromLeft(12);
-    presetBox.setBounds(presetRow.removeFromLeft(610));
+    presetBox.setBounds(presetRow.removeFromLeft(640));
     topPanel.removeFromTop(12);
 
-    auto clampRow = topPanel.removeFromTop(32);
-    velocityClampLabel.setBounds(clampRow.removeFromLeft(136));
-    clampRow.removeFromLeft(12);
-    velocityClampSlider.setBounds(clampRow.removeFromLeft(360));
-    topPanel.removeFromTop(12);
+    auto filtersRow = topPanel.removeFromTop(60);
+    auto leftFilter = filtersRow.removeFromLeft(filtersRow.getWidth() / 2 - 10);
+    filtersRow.removeFromLeft(20);
+    auto rightFilter = filtersRow;
 
-    auto noteLengthRow = topPanel.removeFromTop(32);
-    noteLengthLabel.setBounds(noteLengthRow.removeFromLeft(136));
-    noteLengthRow.removeFromLeft(12);
-    noteLengthSlider.setBounds(noteLengthRow.removeFromLeft(360));
+    leftFilter.reduce(12, 6);
+    velocityClampLabel.setBounds(leftFilter.removeFromTop(18));
+    leftFilter.removeFromTop(6);
+    velocityClampSlider.setBounds(leftFilter.removeFromTop(30));
 
-    keyboardComponent.setBounds(keyboardPanel.reduced(12, 28));
+    rightFilter.reduce(12, 6);
+    noteLengthLabel.setBounds(rightFilter.removeFromTop(18));
+    rightFilter.removeFromTop(6);
+    noteLengthSlider.setBounds(rightFilter.removeFromTop(30));
+
+    keyboardComponent.setBounds(keyboardPanel.reduced(12, 22));
 }
 
 void LeapPadSoundFontInstrumentAudioProcessorEditor::launchSoundFontChooser()
