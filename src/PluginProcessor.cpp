@@ -954,8 +954,6 @@ bool LeapPadSoundFontInstrumentAudioProcessor::hasEditor() const
 juce::String LeapPadSoundFontInstrumentAudioProcessor::getStatusText() const
 {
     return statusText
-        + "\nHost MIDI: " + lastHostMidiText
-        + "\nPreview: " + lastPreviewMidiText
         + "\nLog: " + logFile.getFullPathName();
 }
 
